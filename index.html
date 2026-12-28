@@ -193,7 +193,7 @@ a{color:inherit}
     <div class="flow">
       <div><b>Leia e aceite o contrato</b><span>Seu nome completo e seu telefone, antes de pagar.</span></div>
       <div><b>Pague</b><span>Pix, crédito em até 3x sem juros ou débito.</span></div>
-      <div><b>Baixe</b><span>O download começa sozinho. Abra o arquivo e pronto.</span></div>
+      <div><b>Instale</b><span>O instalador baixa sozinho: dois cliques, Avançar e Concluir.</span></div>
       <div><b>Use para sempre</b><span>Perdeu a conta? Seu telefone recupera tudo.</span></div>
     </div>
   </div>
@@ -596,7 +596,7 @@ footer .brand{font-size:16px}footer .brand img{width:28px;height:28px}
       <h3 id="mTitle">${first ? 'Tudo certo, ' + first + '!' : 'Tudo certo!'}</h3>
       <p class="muted">${st.flow === 'trial' ? 'Seu teste de 7 dias começa agora. Use o mesmo telefone quando o programa pedir.' : 'Pagamento aprovado! Sua licença está ligada ao telefone ' + esc(st.tel) + '.'}</p>
       ${real ? '' : DEMO}
-      <ol class="list"><li>O download do <b>Holylife para Windows</b> começa sozinho.</li><li>Abra o arquivo baixado. Se o Windows perguntar, clique em <b>Mais informações → Executar assim mesmo</b>.</li><li>Na primeira abertura, o atalho aparece na área de trabalho e o programa pede o seu telefone.</li></ol>
+      <ol class="list"><li>O instalador <b>Holylife-Setup.exe</b> baixa sozinho.</li><li>Abra o arquivo. Se o Windows avisar, clique em <b>Mais informações → Executar assim mesmo</b>, depois em <b>Sim</b>.</li><li>Clique em <b>Avançar</b> até <b>Concluir</b>. O atalho aparece na área de trabalho.</li><li>Na primeira abertura, o Holylife pede o seu nome e <b>o mesmo telefone</b> que você usou aqui.</li></ol>
       <a class="btn main" id="dl" ${real ? `href="api/download?t=${encodeURIComponent(st.dl)}"` : 'href="#"'}>Baixar o Holylife para Windows</a>
       <p style="font-size:13px;color:var(--mute);margin:12px 0 0" id="dlMsg">${real ? 'Se o download não começar, clique no botão acima. O link vale por 7 dias.' : ''}</p></div>`
     if (real) setTimeout(() => { const f = document.createElement('iframe'); f.hidden = true; f.src = 'api/download?t=' + encodeURIComponent(st.dl); document.body.appendChild(f) }, 900)

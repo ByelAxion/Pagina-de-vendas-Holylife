@@ -10,7 +10,10 @@ contrato antes do pagamento, licença ligada ao telefone e download do programa.
    Ele cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).
 3. Em **Settings → Environment Variables**, adicione:
    - `MP_ACCESS_TOKEN`: o Access Token do Mercado Pago (secreto, nunca coloque no código nem mande para ninguém).
-   - `DOWNLOAD_URL`: o link do arquivo do Holylife para Windows (por exemplo, um link de Release do GitHub).
+   - `GITHUB_REPO`: `ByelAxion/Holylife-Download` (repositório **privado** com a Release do instalador `Holylife-Setup.exe`).
+   - `GITHUB_TOKEN`: token do GitHub só de leitura desse repositório (secreto). O site gera um link de download que vale poucos minutos.
+   - `DOWNLOAD_URL` (opcional): link público, usado só se não houver `GITHUB_TOKEN`.
+   - `ADMIN_KEY` (opcional, secreto): chave do dono para a rota `/api/admin` (liberar licença, trocar computador).
    - `MP_WEBHOOK_SECRET` (opcional, recomendado): a assinatura secreta que o Mercado Pago mostra na tela de Webhooks.
 4. Faça o deploy de novo.
 5. No Mercado Pago (Suas integrações → Holylife → Configuração de webhooks), coloque a URL
@@ -29,7 +32,9 @@ Sem `MP_ACCESS_TOKEN` e o banco configurados, a página funciona em **modo demon
 | `POST /api/webhook` | Aviso do Mercado Pago (confere a compra direto no Mercado Pago) |
 | `POST /api/trial` | Registra o teste grátis de 7 dias |
 | `GET /api/download?t=` | Leva ao download (link vale 7 dias) |
-| `GET /api/license?tel=` | Usado pelo programa: licença ou teste ativo? |
+| `GET /api/license?tel=` | Licença ou teste ativo? |
+| `POST /api/activate` | Usado pelo programa: ativa pelo telefone (teste de 7 dias por computador, licença em até 2 computadores) |
+| `POST /api/admin` | Suporte do dono: ver, liberar, trocar computador, novo teste |
 
 O valor e o limite de 3 parcelas são conferidos no servidor. Os dados do cartão são digitados no
 formulário do Mercado Pago e nunca passam pelo servidor do Holylife.
