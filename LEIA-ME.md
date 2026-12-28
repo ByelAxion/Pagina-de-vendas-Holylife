@@ -1,0 +1,40 @@
+# Site de vendas do Holylife
+
+Página de venda com pagamento pelo Mercado Pago (Pix automático, crédito em até 3x e débito),
+contrato antes do pagamento, licença ligada ao telefone e download do programa.
+
+## Como colocar no ar (Vercel)
+
+1. Na Vercel, crie um projeto novo a partir do repositório e, em **Root Directory**, escolha a pasta `site`.
+2. Em **Storage**, adicione um banco **Upstash Redis** (tem plano grátis) e ligue ao projeto.
+   Ele cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).
+3. Em **Settings → Environment Variables**, adicione:
+   - `MP_ACCESS_TOKEN`: o Access Token do Mercado Pago (secreto, nunca coloque no código nem mande para ninguém).
+   - `DOWNLOAD_URL`: o link do arquivo do Holylife para Windows (por exemplo, um link de Release do GitHub).
+   - `MP_WEBHOOK_SECRET` (opcional, recomendado): a assinatura secreta que o Mercado Pago mostra na tela de Webhooks.
+4. Faça o deploy de novo.
+5. No Mercado Pago (Suas integrações → Holylife → Configuração de webhooks), coloque a URL
+   `https://SEU-SITE/api/webhook` e marque o evento **Order (Mercado Pago)**.
+
+Sem `MP_ACCESS_TOKEN` e o banco configurados, a página funciona em **modo demonstração**.
+
+## Rotas do servidor (pasta `api/`)
+
+| Rota | O que faz |
+|---|---|
+| `GET /api/config` | Diz se o pagamento está ligado |
+| `POST /api/pix` | Gera um Pix novo (R$ 29,90, vale 30 min) |
+| `POST /api/card` | Paga com o cartão (token do formulário do Mercado Pago) |
+| `GET /api/status?ref=` | Confere se a compra foi paga |
+| `POST /api/webhook` | Aviso do Mercado Pago (confere a compra direto no Mercado Pago) |
+| `POST /api/trial` | Registra o teste grátis de 7 dias |
+| `GET /api/download?t=` | Leva ao download (link vale 7 dias) |
+| `GET /api/license?tel=` | Usado pelo programa: licença ou teste ativo? |
+
+O valor e o limite de 3 parcelas são conferidos no servidor. Os dados do cartão são digitados no
+formulário do Mercado Pago e nunca passam pelo servidor do Holylife.
+
+## Parcelas sem juros
+
+Para o cliente pagar 3x sem juros, ative o parcelamento sem acréscimo na sua conta do Mercado Pago
+(menu **Taxas e parcelas**). O custo das parcelas fica com o vendedor.
