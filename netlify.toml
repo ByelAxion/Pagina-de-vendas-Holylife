@@ -1,0 +1,15 @@
+# Holylife na Netlify (plano grátis permite uso comercial)
+[build]
+  command = "node scripts/build-netlify.mjs"
+  publish = "_site"
+
+[functions]
+  node_bundler = "esbuild"
+
+# As rotas /api/* vão para a função netlify/functions/api.mjs (definido no próprio arquivo)
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

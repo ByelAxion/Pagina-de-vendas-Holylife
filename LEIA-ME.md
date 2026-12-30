@@ -3,7 +3,22 @@
 Página de venda com pagamento pelo Mercado Pago (Pix automático, crédito em até 3x e débito),
 contrato antes do pagamento, licença ligada ao telefone e download do programa.
 
-## Como colocar no ar (Vercel)
+## Como colocar no ar (Netlify — plano grátis permite vender)
+
+1. Crie uma conta grátis em netlify.com (pode entrar com o GitHub).
+2. **Add new project → Import an existing project → GitHub** e escolha o repositório deste site.
+   A Netlify lê o `netlify.toml` sozinha (build `node scripts/build-netlify.mjs`, pasta `_site`). Não mude nada.
+3. Em **Project configuration → Environment variables**, crie as mesmas variáveis que estavam na Vercel:
+   `MP_ACCESS_TOKEN`, `KV_REST_API_URL`, `KV_REST_API_TOKEN` (ou `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`),
+   `GITHUB_TOKEN`, `GITHUB_REPO`, `ADMIN_KEY` e, se tiver, `MP_WEBHOOK_SECRET`. Copie os valores da Vercel
+   (Settings → Environment Variables → olho para ver o valor). Nunca mande esses valores para ninguém.
+4. **Deploys → Trigger deploy**.
+5. **Domain management → Add a domain** para ligar o seu domínio.
+6. No Mercado Pago, troque a URL do webhook para `https://SEU-DOMINIO/api/webhook`.
+
+As rotas `/api/*` passam por `netlify/functions/api.mjs`, que chama os mesmos arquivos da pasta `api/`.
+
+## Como colocar no ar (Vercel — antigo)
 
 1. Na Vercel, crie um projeto novo a partir do repositório e, em **Root Directory**, escolha a pasta `site`.
 2. Em **Storage**, adicione um banco **Upstash Redis** (tem plano grátis) e ligue ao projeto.
