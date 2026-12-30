@@ -432,9 +432,8 @@ footer .brand{font-size:16px}footer .brand img{width:28px;height:28px}
   }
 
   // ---------- conexão com o servidor (Mercado Pago) ----------
-  // Public Key do Mercado Pago (pode ficar na página). O Access Token fica só no servidor.
-  const MP_PUBLIC_KEY = 'APP_USR-f7d57937-d7a5-4d31-8287-a812466ece01'
-  const LIVE = { on: false, key: MP_PUBLIC_KEY, checked: false }
+  // A Public Key do Mercado Pago vem do servidor (variável MP_PUBLIC_KEY). O Access Token fica só no servidor.
+  const LIVE = { on: false, key: '', checked: false }
   async function checkLive() {
     if (LIVE.checked) return LIVE.on
     LIVE.checked = true
